@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../../content/photos/actor2.jpg';
+import portrait from '../assets/unlimited-position/author-portrait.jpg';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import mountains from '../../content/unlimited-position-photos/author/2026-10-25 22.17.37.jpg';
 import jump from '../../content/unlimited-position-photos/author/2026-10-25 22.17.42.jpg';
@@ -22,7 +22,7 @@ const photos = [
 <BaseLayout title="анастасия сенокосова — unlimited position" description="Анастасия Сенокосова — танц-художница, хореограф и педагог. Образование, педагогическая и художественная практика, проекты и контакты.">
   <div class="wrap grid about-page">
     <div class="about-page__intro stack"><p class="small muted">обо мне</p><h1 class="page-heading__title">{author.name}</h1><p>{author.role}</p><p>{author.bio[0]}</p><a class="arrow-link" href="/#classes">ближайшие занятия →</a></div>
-    <Image class="about-page__portrait" src={portrait} alt="Портрет Анастасии Сенокосовой" widths={[400, 640, 853]} sizes="(min-width: 900px) 30vw, 80vw" priority />
+    <Image class="about-page__portrait" src={portrait} alt="Анастасия Сенокосова сидит на полу, опираясь рукой на колено" widths={[400, 640, 853]} sizes="(min-width: 900px) 30vw, 80vw" priority />
   </div>
   <section class="section" aria-labelledby="education-title"><div class="wrap grid"><h2 class="section__title" id="education-title">образование</h2><ul class="section__body text-list">{author.education.map(([title, text]) => <li class="text-list__item"><h3>{title}</h3><p>{text}</p></li>)}</ul></div></section>
   <section class="section" aria-labelledby="experience-title"><div class="wrap grid"><h2 class="section__title" id="experience-title">профессиональный опыт</h2><div class="section__body">{author.experience.map((text) => <p>{text}</p>)}</div></div></section>

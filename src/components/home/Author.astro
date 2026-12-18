@@ -1,13 +1,13 @@
 ---
 import { Image } from 'astro:assets';
-import portrait from '../../../content/photos/actor2.jpg';
+import portrait from '../../assets/unlimited-position/author-portrait.jpg';
 import { author } from '../../data/home';
 import { site } from '../../config/site';
 ---
 <section class="section" id="about" aria-labelledby="about-title">
   <div class="wrap grid author">
     <div class="author__heading"><h2 class="author__name" id="about-title">{author.name}</h2><p class="muted">{author.role}</p></div>
-    <Image class="author__photo" src={portrait} alt="Анастасия Сенокосова" widths={[400, 640, 853]} sizes="(min-width: 900px) 30vw, 70vw" />
+    <Image class="author__photo" src={portrait} alt="Анастасия Сенокосова сидит на полу, опираясь рукой на колено" widths={[400, 640, 853]} sizes="(min-width: 900px) 30vw, 70vw" />
     <div class="author__bio">
       {author.bio.map((paragraph) => <p>{paragraph}</p>)}
       <div class="author__links"><a class="arrow-link" href="/about/">подробнее обо мне →</a><a class="arrow-link small" href={site.authorContacts[0].href}>{site.authorContacts[0].label} →</a></div>
