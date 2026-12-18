@@ -62,6 +62,7 @@ interface EventCommon {
   age?: string;
   capacity?: number;
   price?: { base: number; student?: number; deposit?: number };
+  priceNote?: string;
   sessions?: readonly EventSession[];
   description: string;
   registrationUrl?: string;
@@ -217,44 +218,46 @@ const zolotoLaboratoryContent = {
   ],
 } as const;
 
-const regularGroupLocation = 'калуга, болдина, 87';
+const bolduinaAddress = 'болдина, 87';
+const bilibinaAddress = 'билибина, 33';
+const bolduinaLocation = `калуга, ${bolduinaAddress}`;
 
 export const events: readonly SiteEvent[] = [
   {
-    slug: 'regular-group-2026-11',
+    slug: 'regular-group-2027-01',
     title: 'регулярная группа',
     type: 'regular_group',
     status: 'open',
-    startDate: '2026-11-03',
-    endDate: '2026-11-28',
-    dateLabel: '03–28.11',
-    location: regularGroupLocation,
+    startDate: '2027-01-09',
+    endDate: '2027-02-04',
+    dateLabel: 'старт 9 января',
+    location: `калуга, ${bilibinaAddress} (четверг) · ${bolduinaAddress} (суббота)`,
     age: '18+',
     capacity: 12,
-    price: { base: 10000, student: 8500, deposit: 2500 },
+    price: { base: 10000 },
+    priceNote: 'за месяц занятий (8 занятий)',
     sessions: [
-      { date: '2026-11-03', time: '20:15–21:45', note: 'первая встреча' },
-      { date: '2026-11-07', time: '17:00–19:00' },
-      { date: '2026-11-10', time: '20:15–21:45' },
-      { date: '2026-11-14', time: '17:00–19:00' },
-      { date: '2026-11-17', time: '20:15–21:45' },
-      { date: '2026-11-21', time: '17:00–19:00' },
-      { date: '2026-11-24', time: '20:15–21:45' },
-      { date: '2026-11-28', time: '17:00–19:00', note: 'последняя встреча' },
+      { date: '2027-01-09', time: '18:00', note: 'первая встреча' },
+      { date: '2027-01-14', time: '19:30' },
+      { date: '2027-01-16', time: '18:00' },
+      { date: '2027-01-21', time: '19:30' },
+      { date: '2027-01-23', time: '18:00' },
+      { date: '2027-01-28', time: '19:30' },
+      { date: '2027-01-30', time: '18:00' },
+      { date: '2027-02-04', time: '19:30', note: 'последняя встреча' },
     ],
     description: 'Последовательная работа одним составом. Мы возвращаемся к знакомым принципам, постепенно усложняем задачи и можем глубже работать с техникой, импровизацией, взаимодействием и композицией — тем, как движения складываются в танец.',
-    nextIntakeLabel: 'Следующий набор после ноября планируется в январе.',
     registrationUrl: 'https://forms.yandex.ru/u/6ad9d6d44a052ddb4dc23271/',
   },
   {
-    slug: 'open-class-2026-11-29',
+    slug: 'open-class-2027-01-06',
     title: 'открытый класс',
     type: 'open_class',
     status: 'open',
-    startDate: '2026-11-29',
-    dateLabel: '29.11',
+    startDate: '2027-01-06',
+    dateLabel: '6 января',
     time: '16:00–18:00',
-    location: regularGroupLocation,
+    location: bolduinaLocation,
     age: '18+',
     price: { base: 1500 },
     registrationUrl: 'https://forms.yandex.ru/u/6adb9d125057b2465f18030d',
