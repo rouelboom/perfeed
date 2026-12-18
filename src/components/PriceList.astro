@@ -1,0 +1,67 @@
+---
+import type { EventPrice } from '../data/events';
+
+interface Props {
+  prices: readonly EventPrice[];
+  variant?: 'card' | 'page';
+}
+
+const { prices, variant = 'card' } = Astro.props;
+const [first] = prices;
+const single = prices.length === 1 ? first : undefined;
+const rub = (amount: number) => `${amount.toLocaleString('ru-RU')} ₽`;
+---
+
+{single ? (
+  <div class={`price-list price-list--single price-list--${variant}`}>
+    <p class="price-list__amount">{rub(single.amount)}</p>
+    <p class="price-list__caption muted">{single.label}</p>
+    {single.studentAmount && <p class="price-list__student">студентам — {rub(single.studentAmount)}</p>}
+  </div>
+) : (
+  <table class={`price-list price-list--table price-list--${variant}`}>
+    <caption class="visually-hidden">стоимость занятий</caption>
+    <thead>
+      <tr>
+        <th scope="col"><span class="visually-hidden">вариант</span></th>
+        <th scope="col">полная</th>
+        <th scope="col">студентам</th>
+      </tr>
+    </thead>
+    <tbody>
+      {prices.map(({ label, amount, studentAmount }) => (
+        <tr>
+          <th scope="row">{label}</th>
+          <td>{rub(amount)}</td>
+          <td>{studentAmount ? rub(studentAmount) : '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+)}
+
+<style>
+  .price-list { font-variant-numeric: tabular-nums; }
+  .price-list--table { border-collapse: collapse; width: 100%; }
+  .price-list--table thead th { color: var(--grey); font-size: 0.875rem; font-weight: 400; padding-bottom: 0.45rem; text-align: right; white-space: nowrap; }
+  .price-list--table thead th:first-child { text-align: left; }
+  .price-list--table tbody tr { border-top: 1px solid var(--rule); }
+  .price-list--table tbody th { font-size: 0.9375rem; font-weight: 400; padding: 0.55rem 0.75rem 0.55rem 0; text-align: left; vertical-align: baseline; }
+  .price-list--table tbody td { font-size: 1.125rem; font-weight: 500; padding: 0.55rem 0 0.55rem 0.75rem; text-align: right; vertical-align: baseline; white-space: nowrap; }
+  .price-list--table tbody td + td { font-size: 0.9375rem; font-weight: 400; }
+  .price-list--table tbody tr:first-child th { font-weight: 500; }
+  .price-list--table tbody tr:first-child td { font-size: 1.375rem; }
+  .price-list--table tbody tr:first-child td + td { font-size: 1rem; }
+  .price-list--single { display: grid; gap: 0.2rem; }
+  .price-list__amount { font-size: 1.75rem; font-weight: 500; line-height: 1.2; }
+  .price-list__caption { font-size: 0.9375rem; line-height: 1.4; }
+  .price-list__student { font-size: 1rem; }
+  .price-list--page.price-list--table { max-width: 36rem; }
+  .price-list--page.price-list--table tbody th { font-size: 1rem; padding-block: 0.75rem; }
+  .price-list--page.price-list--table tbody td { font-size: 1.25rem; padding-block: 0.75rem; }
+  .price-list--page.price-list--table tbody td + td { font-size: 1.0625rem; }
+  .price-list--page.price-list--table tbody tr:first-child td { font-size: 1.625rem; }
+  .price-list--page.price-list--table tbody tr:first-child td + td { font-size: 1.125rem; }
+  .price-list--page.price-list--single .price-list__amount { font-size: clamp(1.75rem, 3vw, 2.25rem); }
+  .price-list--page .price-list__student { font-size: 1.0625rem; }
+</style>

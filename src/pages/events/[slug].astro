@@ -1,5 +1,6 @@
 ---
 import EventFacts from '../../components/EventFacts.astro';
+import PriceList from '../../components/PriceList.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { eventTypeLabels, events, isClass, type SiteEvent } from '../../data/events';
 import { practice } from '../../data/home';
@@ -27,8 +28,8 @@ const format = (date: string) => new Date(date).toLocaleDateString('ru-RU', { da
     <div class="event-page__body">
       <p>{event.description}</p>
       <EventFacts event={event} />
+      {event.prices && <section class="stack" aria-labelledby="price-title"><h2 id="price-title">стоимость</h2><PriceList prices={event.prices} variant="page" /></section>}
       {isClass(event) && <p class="small">опыт не требуется</p>}
-      {event.price?.deposit && <p class="small">Предоплата закрепляет место в группе и входит в общую стоимость.</p>}
       {status === 'open' && event.registrationUrl && <a class="button" href={event.registrationUrl}>записаться <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10" /></svg></a>}
       {status === 'closed' && <p>запись закрыта</p>}
       {status === 'upcoming' && !event.registrationUrl && <a class="arrow-link" href={site.contacts.find(({ href }) => href.includes('t.me'))?.href}>следить за анонсами в Telegram <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 13 13 3M3 3h10v10" /></svg></a>}

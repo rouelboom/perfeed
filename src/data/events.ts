@@ -48,6 +48,13 @@ interface EventSession {
   note?: string;
 }
 
+/** Строка прайса: тариф, полная цена и цена для студентов. */
+export interface EventPrice {
+  label: string;
+  amount: number;
+  studentAmount?: number;
+}
+
 interface EventCommon {
   slug: string;
   title: string;
@@ -61,8 +68,7 @@ interface EventCommon {
   location?: string;
   age?: string;
   capacity?: number;
-  price?: { base: number; student?: number; deposit?: number };
-  priceNote?: string;
+  prices?: readonly EventPrice[];
   sessions?: readonly EventSession[];
   description: string;
   registrationUrl?: string;
@@ -234,8 +240,11 @@ export const events: readonly SiteEvent[] = [
     location: `калуга, ${bilibinaAddress} (четверг) · ${bolduinaAddress} (суббота)`,
     age: '18+',
     capacity: 12,
-    price: { base: 10000 },
-    priceNote: 'за месяц занятий (8 занятий)',
+    prices: [
+      { label: '8 занятий', amount: 10000, studentAmount: 8500 },
+      { label: '4 занятия', amount: 5500, studentAmount: 4700 },
+      { label: 'разовое занятие', amount: 1500, studentAmount: 1300 },
+    ],
     sessions: [
       { date: '2027-01-09', time: '18:00', note: 'первая встреча' },
       { date: '2027-01-14', time: '19:30' },
@@ -259,7 +268,7 @@ export const events: readonly SiteEvent[] = [
     time: '16:00–18:00',
     location: bolduinaLocation,
     age: '18+',
-    price: { base: 1500 },
+    prices: [{ label: 'за одно занятие', amount: 1500, studentAmount: 1300 }],
     registrationUrl: 'https://forms.yandex.ru/u/6adb9d125057b2465f18030d',
     description: 'Встреча для знакомства с практикой или продолжения работы в разовом формате. Через двигательные задачи будем работать с техникой современного танца и импровизацией.',
   },
