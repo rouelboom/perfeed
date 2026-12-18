@@ -23,7 +23,7 @@ const rub = (amount: number) => `${amount.toLocaleString('ru-RU')} ₽`;
     <caption class="visually-hidden">стоимость занятий</caption>
     <thead>
       <tr>
-        <th scope="col"><span class="visually-hidden">вариант</span></th>
+        <th scope="col">{variant === 'card' && <span aria-hidden="true">стоимость</span>}<span class="visually-hidden">вариант</span></th>
         <th scope="col">полная</th>
         <th scope="col">студентам</th>
       </tr>
