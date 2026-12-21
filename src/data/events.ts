@@ -265,7 +265,7 @@ export const events: readonly SiteEvent[] = [
     status: 'open',
     startDate: '2027-01-06',
     dateLabel: '6 января',
-    time: '16:00–18:00',
+    time: '13:00–15:00',
     location: bolduinaLocation,
     age: '18+',
     prices: [{ label: 'за одно занятие', amount: 1500, studentAmount: 1300 }],
